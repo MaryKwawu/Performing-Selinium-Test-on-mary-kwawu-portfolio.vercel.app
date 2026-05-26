@@ -4,7 +4,7 @@ const chrome = require("selenium-webdriver/chrome");
 const BASE_URL = "http://localhost:3000";
 const EXPECTED_TITLE = "Mary Kwawu App";
 
-// --- PAGE LOCATORS MAP ---
+
 const Locators = {
   Nav: {
     Home: By.xpath("//button[contains(., 'Download CV')]"),
@@ -29,7 +29,7 @@ const Locators = {
   }
 };
 
-// --- AUTOMATION UTILITIES ---
+
 async function waitFor(driver, locator, timeoutMs = 10000) {
   return driver.wait(until.elementLocated(locator), timeoutMs);
 }
@@ -44,7 +44,7 @@ async function verifyTitle(driver) {
   if (title !== EXPECTED_TITLE) throw new Error(`Title mismatch. Got "${title}"`);
 }
 
-// ... Keep your input & textarea helper functions here unchanged ...
+
 
 async function runTestSuite() {
   const options = new chrome.Options().addArguments("--start-maximized");
@@ -52,7 +52,7 @@ async function runTestSuite() {
 
   let pass = 0, fail = 0;
 
-  // Clean, readable test design matching your original flows
+ 
   const tests = [
     {
       name: "Home loads + title",
@@ -102,7 +102,7 @@ async function runTestSuite() {
         await verifyTitle(driver);
       },
     }
-    // ... Contact form steps mapping to variables similarly
+   
   ];
 
   try {
